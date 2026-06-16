@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import axios from "axios";
 import { useRouter, useParams } from "next/navigation";
+import { api } from "@/lib/api";
 
 export default function EditTask() {
   const router = useRouter();
@@ -22,14 +22,11 @@ export default function EditTask() {
     try {
       const token = localStorage.getItem("token");
 
-      const res = await axios.get(
-        `http://localhost:5000/api/tasks/${id}`,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+      const res = await api.get(`/api/tasks/${id}`, {
+  headers: {
+    Authorization: `Bearer ${token}`,
+  },
+});
 
       setTitle(res.data.title);
       setDescription(res.data.description);
@@ -44,20 +41,20 @@ export default function EditTask() {
     try {
       const token = localStorage.getItem("token");
 
-      await axios.patch(
-        `http://localhost:5000/api/tasks/${id}`,
-        {
-          title,
-          description,
-          status,
-          priority,
-        },
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+     await api.patch(
+  `/api/tasks/${id}`,
+  {
+    title,
+    description,
+    status,
+    priority,
+  },
+  {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  }
+);
 
       router.push("/dashboard");
     } catch (err) {

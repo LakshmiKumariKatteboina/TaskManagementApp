@@ -1,98 +1,107 @@
-# 🚀 Task Management App (Full Stack)
+# Task Management Application
 
-A full-stack task management application built using modern web technologies.
+A full-stack task management system built using modern web technologies.
 
 ---
 
-## 🧠 Tech Stack
+## 🚀 Tech Stack
 
 ### Frontend
 - Next.js
+- React
 - Axios
-- CSS (Inline Styling)
+- CSS / Tailwind
 
 ### Backend
 - Node.js
 - Express.js
 - Prisma ORM
-- PostgreSQL
 - JWT Authentication
 
----
-
-## ✨ Features
-
-### 👤 Authentication
-- User Signup / Login
-- JWT-based authentication
-- Protected routes
-
-### 📋 Task Management
-- Create tasks
-- Edit tasks
-- Delete tasks
-- Mark tasks as complete / pending
-
-### 🔍 Advanced Features
-- Search tasks by title
-- Filter by status (Pending / Completed)
-- Server-side pagination
-- Dark mode UI
+### Database
+- PostgreSQL (Neon DB)
 
 ---
 
-## ⚙️ Setup Instructions
+## 📌 Features
 
-### 1️⃣ Clone the repository
+- User Signup & Login (JWT Authentication)
+- Create, Update, Delete Tasks
+- Task Filtering (Search, Status, Pagination)
+- Secure REST APIs with JWT Middleware
+- User-specific task management
+- Responsive UI
 
-```bash
-git clone https://github.com/YOUR_USERNAME/TaskManagementApp.git
-cd TaskManagementApp
+---
 
-2️⃣ Backend Setup
-cd backend
-npm install
+## 🌐 Live Links
 
-Create .env file:
+Frontend:
+https://task-management-app-rho-neon.vercel.app
 
-DATABASE_URL=your_postgresql_connection_string
+Backend:
+https://task-management-api-u67p.onrender.com
+
+---
+
+## ⚙️ Environment Variables
+
+### Backend (.env)
+
+
+DATABASE_URL=your_database_url_here
 JWT_SECRET=your_secret_key
 PORT=5000
 
-Run backend:
 
-npm run dev
+---
 
-Backend runs at:
+### Frontend (.env.local)
 
-http://localhost:5000
-3️⃣ Frontend Setup
-cd frontend
+
+NEXT_PUBLIC_API_URL=https://task-management-api-u67p.onrender.com
+
+
+---
+
+### Example File (.env.example)
+
+
+DATABASE_URL=your_database_url_here
+JWT_SECRET=your_secret_key
+PORT=5000
+NEXT_PUBLIC_API_URL=your_frontend_api_url
+
+
+---
+
+## 🛠️ Setup Instructions
+
+### Backend
+```bash id="backend_setup"
+npm install
+npx prisma generate
+npx prisma db push
+node server.js
+Frontend
 npm install
 npm run dev
-
-Frontend runs at:
-
-http://localhost:3000
-📁 Project Structure
-TaskManagementApp/
-│
-├── backend/
-│   ├── prisma/
-│   ├── routes/
-│   ├── middleware/
-│   ├── server.js
-│   ├── .env.example
-│
-├── frontend/
-│   ├── app/
-│
-├── README.md
-🔐 Environment Security
-
-.env file is NOT pushed to GitHub
-Only .env.example is included
-Real credentials must be added locally
-
+📦 API Endpoints
+Auth
+POST /api/auth/signup
+POST /api/auth/login
+Tasks
+GET /api/tasks
+POST /api/tasks
+PATCH /api/tasks/:id
+DELETE /api/tasks/:id
+🧪 Notes
+JWT authentication used
+Each user sees only their own tasks
+Backend deployed on Render
+Frontend deployed on Vercel
+Database hosted on Neon PostgreSQL
 👨‍💻 Author
-Lakshmi Katteboina
+
+Lakshmi Kumari Katteboina
+Full Stack Developer

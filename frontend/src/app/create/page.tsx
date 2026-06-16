@@ -1,9 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import axios from "axios";
 import { useRouter } from "next/navigation";
-
+import { api } from "@/lib/api";
 export default function CreateTask() {
   const router = useRouter();
 
@@ -13,33 +12,33 @@ export default function CreateTask() {
   const [priority, setPriority] = useState("Medium");
   const [dueDate, setDueDate] = useState("");
 
-  const createTask = async () => {
-    try {
-      const token = localStorage.getItem("token");
 
-      await axios.post(
-        "http://localhost:5000/api/tasks",
-        {
-          title,
-          description,
-          status,
-          priority,
-          dueDate,
+const createTask = async () => {
+  try {
+    const token = localStorage.getItem("token");
+
+    await api.post(
+      "/api/tasks",
+      {
+        title,
+        description,
+        status,
+        priority,
+        dueDate,
+      },
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
         },
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+      }
+    );
 
-      router.push("/dashboard");
-    } catch (error) {
-      console.log(error);
-      alert("Failed to create task");
-    }
-  };
-
+    router.push("/dashboard");
+  } catch (error) {
+    console.log(error);
+    alert("Failed to create task");
+  }
+};
   return (
     <div
       style={{

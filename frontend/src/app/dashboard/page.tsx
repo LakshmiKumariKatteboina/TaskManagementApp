@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import axios from "axios";
+import { api } from "@/lib/api";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
@@ -30,9 +30,7 @@ export default function Dashboard() {
     const loadTasks = async () => {
         const token = localStorage.getItem("token");
 
-        const response = await axios.get(
-            "http://localhost:5000/api/tasks",
-            {
+        const response = await api.get("/api/tasks", {
                 headers: {
                     Authorization: `Bearer ${token}`,
                 },
@@ -52,14 +50,11 @@ export default function Dashboard() {
     const deleteTask = async (id: number) => {
         const token = localStorage.getItem("token");
 
-        await axios.delete(
-            `http://localhost:5000/api/tasks/${id}`,
-            {
-                headers: {
-                    Authorization: `Bearer ${token}`,
-                },
-            }
-        );
+       await api.delete(`/api/tasks/${id}`, {
+  headers: {
+    Authorization: `Bearer ${token}`,
+  },
+});
 
         loadTasks();
     };
@@ -67,20 +62,17 @@ export default function Dashboard() {
     const toggleStatus = async (task: any) => {
         const token = localStorage.getItem("token");
 
-        await axios.patch(
-            `http://localhost:5000/api/tasks/${task.id}`,
-            {
-                status:
-                    task.status === "Completed"
-                        ? "Pending"
-                        : "Completed",
-            },
-            {
-                headers: {
-                    Authorization: `Bearer ${token}`,
-                },
-            }
-        );
+       await api.patch(
+  `/api/tasks/${task.id}`,
+  {
+    status: task.status === "Completed" ? "Pending" : "Completed",
+  },
+  {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  }
+);
 
         loadTasks();
     };
