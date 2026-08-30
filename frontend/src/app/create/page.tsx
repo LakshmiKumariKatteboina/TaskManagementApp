@@ -11,34 +11,49 @@ export default function CreateTask() {
   const [status, setStatus] = useState("Pending");
   const [priority, setPriority] = useState("Medium");
   const [dueDate, setDueDate] = useState("");
+  const titleRegex = /^[a-zA-Z0-9 ]+$/;
+
+  const titleError =
+    !title.trim()
+      ? "Title is required"
+      : title.length > 15
+        ? "Title cannot exceed 15 characters"
+        : !titleRegex.test(title)
+          ? "Only letters, numbers and spaces are allowed test123"
+          : "";
+
+  const isFormValid =
+    !titleError;
+    
 
 
-const createTask = async () => {
-  try {
-    const token = localStorage.getItem("token");
 
-    await api.post(
-      "/api/tasks",
-      {
-        title,
-        description,
-        status,
-        priority,
-        dueDate,
-      },
-      {
-        headers: {
-          Authorization: `Bearer ${token}`,
+  const createTask = async () => {
+    try {
+      const token = localStorage.getItem("token");
+
+      await api.post(
+        "/api/tasks",
+        {
+          title,
+          description,
+          status,
+          priority,
+          dueDate,
         },
-      }
-    );
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
 
-    router.push("/dashboard");
-  } catch (error) {
-    console.log(error);
-    alert("Failed to create task");
-  }
-};
+      router.push("/dashboard");
+    } catch (error) {
+      console.log(error);
+      alert("Failed to create task");
+    }
+  };
   return (
     <div
       style={{
@@ -72,6 +87,18 @@ const createTask = async () => {
           onChange={(e) => setTitle(e.target.value)}
           style={inputStyle}
         />
+
+        {titleError && (
+          <p
+            style={{
+              color: "red",
+              fontSize: "12px",
+              marginTop: "4px",
+            }}
+          >
+            {titleError}
+          </p>
+        )}
 
         {/* DESCRIPTION */}
         <textarea
@@ -133,7 +160,14 @@ const createTask = async () => {
 
           <button
             onClick={createTask}
-            style={createBtn}
+            disabled={!isFormValid}
+           style={{
+    ...createBtn,
+    opacity: !isFormValid ? 0.5 : 1,
+    cursor: !isFormValid
+      ? "not-allowed"
+      : "pointer",
+  }}
           >
             Create Task
           </button>
