@@ -19,7 +19,7 @@ export default function CreateTask() {
       : title.length > 15
         ? "Title cannot exceed 15 characters"
         : !titleRegex.test(title)
-          ? "Only letters, numbers and spaces are allowed test123"
+          ? "Only letters, numbers and spaces are allowed test123test"
           : "";
 
   const isFormValid =
